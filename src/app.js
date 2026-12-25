@@ -8,6 +8,7 @@ const { signToken, authRequired } = require("./auth");
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use((req, res, next) => { const p = req.query.__path; if (p) req.url = p; next(); });
 app.use(async (req, res, next) => {
   try { await initDb(); next(); }
   catch (e) { console.error(e); res.status(500).json({ error: "Database belum siap: " + e.message }); }
